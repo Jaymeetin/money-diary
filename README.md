@@ -3,6 +3,7 @@
 A personal diary, work-task list and money tracker that works **without internet** and syncs between your phone and computer.
 
 - Phone-first design: bottom tab bar with a big + button; sidebar on computers
+- My money: total money with balances for Bank, GCash, Pocket (and any other account); expenses and income say where the money came from or went, plus transfers and balance corrections
 - Diary notes with mood, expenses (with receipt photos and suggested item names), income and monthly budgets
 - Work board (To do / In progress / Done) with instructions, where to process each task, urgent requests and a copyable work report
 - Work travel with photos of Certificates of Appearance, downloadable as one PDF per month

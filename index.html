@@ -31,6 +31,7 @@
   --s-in:#2a78d6; --s-out:#eb6834;
   --h1:#FFF1E5; --h2:#FFDDBF; --h3:#FFBE8C; --h4:#F69350;
   --hero:#17172B; --hero-ink:#FFFFFF; --hero-muted:#B4B4CF;
+  --hc-lav:#D9D2FF; --hc-sky:#C4DCFF; --hc-mint:#B7EED5; --hc-peach:#FFD6B8; --hc-lemon:#FFE9A8; --hc-teal:#B9EDE7; --hc-pink:#FFCCE2;
   --font:"Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono:var(--font); --display:var(--font); --body:var(--font);
 }
@@ -299,6 +300,37 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:.84rem;color:var(--
 .cal-legend .lg{display:inline-flex;align-items:center;gap:5px}
 .cal-legend .lg i{width:8px;height:8px;border-radius:50%;display:inline-block}
 
+/* my money */
+.mcard{border-radius:26px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#3B2BB8 0%,#6447EC 52%,#AE3A97 100%);box-shadow:0 14px 30px rgba(76,63,160,.28)}
+.mcard.setup{flex-direction:row;align-items:center;flex-wrap:wrap}
+.mc-lab{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+.mc-big{display:block;font-size:1.95rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15;margin:2px 0;color:#fff;overflow-wrap:anywhere}
+.mc-sub{display:block;font-size:.8rem;color:rgba(255,255,255,.86);font-weight:600}
+.mbar{display:flex;gap:3px;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.18)}
+.mbar i{display:block;height:100%}
+.mlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}
+.macct{border:0;border-radius:16px;padding:9px 10px;background:rgba(255,255,255,.14);color:#fff;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0}
+.macct:hover{background:rgba(255,255,255,.22)}
+.ma-ico{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:var(--hc);color:#17172B}
+.ma-name{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.86);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.macct b{font-size:.95rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.macct b.neg{color:#FFC9C9}
+.btn.light{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff}
+.btn.light:hover{background:rgba(255,255,255,.26);border-color:#fff}
+.aico{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--pc);color:var(--pi);flex:none}
+.txl{display:flex;flex-direction:column}
+.tx{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.txl .tx:first-child{border-top:0}
+.tx .grow{display:flex;flex-direction:column}
+.fdiv{display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:var(--muted);font-weight:600}
+.acctpick{display:flex;flex-wrap:wrap;gap:6px}
+.acctpick button{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:8px 12px;font-size:.86rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.acctpick button[aria-pressed="true"]{background:var(--pc,var(--k));border-color:var(--pi,var(--k));color:var(--pi,var(--on-k));box-shadow:0 0 0 2px color-mix(in srgb,var(--pi,var(--k)) 25%,transparent)}
+.ms-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.3fr);gap:8px;align-items:start}
+@media (max-width:520px){.ms-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ms-row>div{grid-column:1/-1}}
+.seg.kseg{grid-template-columns:repeat(5,minmax(0,1fr))}
+.seg.kseg button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.7rem;padding:8px 2px}
+
 /* item name suggestions */
 .isugg{display:flex;gap:6px;flex-wrap:wrap}
 .ichip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:5px 11px;font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:6px}
@@ -498,22 +530,22 @@ th{color:var(--muted);font-weight:700;font-size:.7rem;text-transform:uppercase;l
 <div id="itemListHost" hidden></div>
 <div class="tip" id="tip" hidden></div>
 <script>
-const IC={"home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>", "cal": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6\"/>", "bill": "<path d=\"M6 2.5h12v19l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>", "swap": "<path d=\"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"/>", "piggy": "<path d=\"M19 9.5c1 .5 2 1.5 2 3h-1.5a6 6 0 0 1-2.5 3.6V19h-3v-1.6a7 7 0 0 1-3 0V19H8v-2.9A6 6 0 0 1 5.6 8.6 5.8 5.8 0 0 1 11 6h3l3-2v3.3a6 6 0 0 1 2 2.2z\"/><path d=\"M15.5 10h.01\"/>", "chart": "<path d=\"M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17v-3\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "wallet": "<path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3\"/><path d=\"M21 10h-5a2 2 0 0 0 0 4h5z\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>"};
+const IC={"home": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "work": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18\"/>", "cal": "<rect x=\"3\" y=\"4.5\" width=\"18\" height=\"16.5\" rx=\"2.5\"/><path d=\"M3 9.5h18M8 2.5v4M16 2.5v4\"/><path d=\"M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6\"/>", "bill": "<path d=\"M6 2.5h12v19l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>", "swap": "<path d=\"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"/>", "piggy": "<path d=\"M19 9.5c1 .5 2 1.5 2 3h-1.5a6 6 0 0 1-2.5 3.6V19h-3v-1.6a7 7 0 0 1-3 0V19H8v-2.9A6 6 0 0 1 5.6 8.6 5.8 5.8 0 0 1 11 6h3l3-2v3.3a6 6 0 0 1 2 2.2z\"/><path d=\"M15.5 10h.01\"/>", "chart": "<path d=\"M3 21h18M6 17v-5M11 17V7M16 17v-8M21 17v-3\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "wallet": "<path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3\"/><path d=\"M21 10h-5a2 2 0 0 0 0 4h5z\"/>", "plane": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "download": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>", "bank": "<path d=\"M3 10 12 4l9 6M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18\"/>", "phone": "<rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18h2\"/>", "cash": "<rect x=\"2.5\" y=\"6\" width=\"19\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 9h.01M18 15h.01\"/>", "bag": "<path d=\"M6 7h12l1 13H5z\"/><path d=\"M9 7a3 3 0 0 1 6 0\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "book": "<path d=\"M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z\"/><path d=\"M4 21.5A2.5 2.5 0 0 1 6.5 19H20\"/>", "note": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/>", "camera": "<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>"};
 
 /* ---------- constants & helpers ---------- */
 const CATS=[["Grocery","--c1"],["Food","--c2"],["Transport","--c3"],["Bills","--c4"],["Shopping","--c5"],["Health","--c6"],["Fun","--c7"],["Other","--c8"]];
 const catColor=c=>`var(${(CATS.find(x=>x[0]===c)||CATS[7])[1]})`;
 const MOODS=["😀 Great","🙂 Good","😐 Okay","😔 Low","😫 Stressed"];
-const SECTIONS={journal:["Overview","--t-journal"],work:["Work","--t-work"],calendar:["Calendar","--t-calendar"],collect:["Collect","--t-collect"],bills:["My bills","--t-bills"],debts:["IOUs","--t-debts"],goals:["Savings","--t-goals"],reports:["Reports","--t-reports"]};
-const MONEY=["collect","bills","debts","goals","reports"];
+const SECTIONS={journal:["Overview","--t-journal"],work:["Work","--t-work"],calendar:["Calendar","--t-calendar"],accounts:["My money","--t-journal"],collect:["Collect","--t-collect"],bills:["My bills","--t-bills"],debts:["IOUs","--t-debts"],goals:["Savings","--t-goals"],reports:["Reports","--t-reports"]};
+const MONEY=["accounts","collect","bills","debts","goals","reports"];
 const TABC=Object.fromEntries(Object.entries(SECTIONS).map(([k,v])=>[k,v[1]]));
-const COLS=["entries","work","recurring","collections","people","goals","debts","settings","receipts","travel"];
+const COLS=["entries","work","recurring","collections","people","goals","debts","settings","receipts","travel","accounts"];
 const pad=n=>String(n).padStart(2,"0");
 const now=new Date();
 const todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 const ymOf=d=>(d||"").slice(0,7);
-const S={entries:[],work:[],recurring:[],collections:[],people:[],goals:[],debts:[],settings:[],receipts:[],travel:[],uid:"",lastPull:"",lastSync:0,
-  month:ymOf(todayStr),tab:"journal",moneyTab:"collect",calDay:"",cur:"₱",owner:true,collectView:"month",workPlace:"",addDate:""};
+const S={entries:[],work:[],recurring:[],collections:[],people:[],goals:[],debts:[],settings:[],receipts:[],travel:[],accounts:[],uid:"",lastPull:"",lastSync:0,
+  month:ymOf(todayStr),tab:"journal",moneyTab:"accounts",calDay:"",cur:"₱",owner:true,collectView:"month",workPlace:"",addDate:""};
 try{const c=localStorage.getItem("md-cur");if(c)S.cur=c;const t=localStorage.getItem("md-tab");if(t&&SECTIONS[t])S.tab=t;const mt=localStorage.getItem("md-mtab");if(mt&&MONEY.includes(mt))S.moneyTab=mt}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -631,7 +663,7 @@ function render(){
   $("subnav").hidden=!MONEY.includes(sec);
   if(MONEY.includes(sec))$("subnav").innerHTML=MONEY.map(k=>`<button data-tab="${k}" aria-pressed="${k===sec}" style="--k:var(${TABC[k]})">${SECTIONS[k][0]}${k==="collect"&&owesN?` <span class="badge">${owesN}</span>`:""}</button>`).join("");
   $("summary").hidden=sec!=="journal";if(sec==="journal")renderHome();
-  ({journal:renderJournal,work:renderWork,calendar:renderCalendar,collect:renderCollect,bills:renderBills,goals:renderGoals,debts:renderDebts,reports:renderReports})[sec]();
+  ({journal:renderJournal,work:renderWork,calendar:renderCalendar,accounts:renderAccounts,collect:renderCollect,bills:renderBills,goals:renderGoals,debts:renderDebts,reports:renderReports})[sec]();
   refreshItemList();
 }
 
@@ -646,13 +678,13 @@ function renderHome(){
   const base=ymOf(todayStr)===S.month?todayStr:S.month+"-01";const [by,bm,bd]=base.split("-").map(Number);const b0=new Date(by,bm-1,bd);b0.setDate(b0.getDate()-b0.getDay());
   const week=[...Array(7)].map((_,i)=>{const d=new Date(b0);d.setDate(b0.getDate()+i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`});
   const sp=sparkSvg(S.month);
-  $("summary").innerHTML=`
+  $("summary").innerHTML=moneyCard()+`
     <div class="week"><div class="row" style="justify-content:space-between"><span class="label">This week</span><button class="link" data-tab="calendar" style="color:var(--t-calendar)">Open calendar</button></div>
       <div class="week-days">${week.map(d=>{const s=spentOnDay(d),w=S.work.some(x=>x.status==="done"&&x.doneOn===d);
         return `<button class="wd ${d===todayStr?"today":""}" data-calday="${d}" aria-label="${esc(dayName(d))}${s?", spent "+esc(money(s)):""}">${esc(new Date(d+"T00:00").toLocaleDateString(undefined,{weekday:"narrow"}))}<b>${+d.slice(8)}</b><span class="wdots">${s?'<i style="background:var(--s-out)"></i>':""}${w?'<i style="background:var(--t-work)"></i>':""}</span></button>`}).join("")}</div></div>
     ${caBanner()}
     <div class="stats">
-      <button class="pcard" data-tab="reports" style="${pv("lav")}"><span class="pc-lab">${icon("wallet",16)}Left to spend</span><b>${left<0?"−":""}${money(Math.abs(left))}</b>
+      <button class="pcard" data-tab="reports" style="${pv("lav")}"><span class="pc-lab">${icon("trend",16)}Left this month</span><b>${left<0?"−":""}${money(Math.abs(left))}</b>
         <span class="pc-sub">In ${esc(money(income))} · Out ${esc(money(spent))}${over?` · <em>${over} over budget</em>`:""}</span><div class="pbar"><i style="width:${income?Math.min(100,spent/income*100):spent?100:0}%"></i></div></button>
       <button class="pcard" data-tab="work" style="${pv("sky")}"><span class="pc-lab">${icon("work",16)}Work</span><b>${pend.length} to do</b>
         <span class="pc-sub">${urgentN?`<em>${urgentN} urgent</em> · `:""}${odN?`<em>${odN} overdue</em> · `:""}${doneM} done</span><div class="pbar"><i style="width:${(doneM+pend.length)?doneM/(doneM+pend.length)*100:0}%"></i></div></button>
@@ -680,10 +712,14 @@ function renderJournal(){
     const notes=list.filter(e=>e.kind==="diary").map(e=>`
       <div class="diary"><div class="row"><span class="grow t">${esc(e.title||"Diary")}</span>${e.mood?`<span class="chip">${esc(e.mood)}</span>`:""}${exChip(e)}${delBtn("entries",e.id)}</div>
       ${e.note?`<p>${esc(e.note)}</p>`:""}</div>`).join("");
-    const moneyRows=list.filter(e=>e.kind!=="diary").map(e=>`
+    const moneyRows=list.filter(e=>e.kind==="transfer"||e.kind==="adjust").map(e=>e.kind==="transfer"?`
+      <div class="mrow"><span class="dot" style="background:var(--muted)"></span><span class="mid"><span>${esc(acctName(e.from)||"?")} → ${esc(acctName(e.to)||"?")}</span>${e.note?`<span class="muted small">· ${esc(e.note)}</span>`:""}<span class="mchips"><span class="chip">Moved</span></span></span>
+      <span class="num muted">${money(e.amount)}</span>${delBtn("entries",e.id)}</div>`:`
+      <div class="mrow"><span class="dot" style="background:var(--muted)"></span><span class="mid"><span>Balance correction</span><span class="mchips"><span class="chip">${esc(acctName(e.account)||"Account")}</span></span></span>
+      <span class="num muted">${e.amount>0?"+":"−"}${money(Math.abs(e.amount))}</span>${delBtn("entries",e.id)}</div>`).join("")+list.filter(e=>e.kind==="expense"||e.kind==="income").map(e=>`
       <div class="mrow"><span class="dot" style="background:${e.kind==="income"?"var(--good)":catColor(e.category)}"></span>
       <span class="mid"><span>${esc(e.title)}</span>${e.note?`<span class="muted small">· ${esc(e.note)}</span>`:""}
-        <span class="mchips">${e.kind==="income"?'<span class="chip in">Income</span>':`<span class="chip cat" style="--cc:${catColor(e.category)}">${esc(e.category||"Other")}</span>`}${e.recurringId?'<span class="chip">Monthly</span>':""}${exChip(e)}${e.receipt?`<button class="link" data-receipt="${esc(e.receipt)}">Receipt</button>`:""}</span></span>
+        <span class="mchips">${e.kind==="income"?'<span class="chip in">Income</span>':`<span class="chip cat" style="--cc:${catColor(e.category)}">${esc(e.category||"Other")}</span>`}${e.account&&acct(e.account)?`<span class="chip">${e.kind==="income"?"to":"from"} ${esc(acctName(e.account))}</span>`:""}${e.recurringId?'<span class="chip">Monthly</span>':""}${exChip(e)}${e.receipt?`<button class="link" data-receipt="${esc(e.receipt)}">Receipt</button>`:""}</span></span>
       <span class="num" style="${e.kind==="income"?"color:var(--good)":""}">${e.kind==="income"?"+":""}${money(e.amount)}</span>${delBtn("entries",e.id)}</div>`).join("");
     const collRows=Object.values(cg).map(g=>`<div class="mrow"><span class="dot" style="background:${isSchool(g.c)?"var(--i-lemon)":"var(--good)"}"></span>
       <span class="mid"><span>${esc(g.c.name)}</span><span class="muted small">· from ${esc(g.names.join(", "))}</span><span class="mchips">${isSchool(g.c)?'<span class="chip school">For school</span>':'<span class="chip in">Collected</span>'}</span></span>
@@ -925,7 +961,7 @@ function collectCard(c){
     <div class="row" style="flex-wrap:nowrap">${ring(exp?got/exp:0,"var(--k)",{size:44,stroke:6,label:`${c.name} collected`})}
       <div class="grow" style="min-width:0"><div class="row" style="gap:6px"><h2>${esc(c.name)}</h2><span class="chip">${esc(colLabel(c,S.month))}</span>${exChip(c)}</div>
       <div class="muted small"><span class="num">${money(c.amount)}</span> each · ${paid.length} of ${ms.length} paid · <span class="num">${money(got)}</span> of <span class="num">${money(exp)}</span></div></div>${delBtn("collections",c.id)}</div>
-    <div class="row" style="gap:6px">${where}<button class="link" data-goesto="${esc(c.id)}">Change</button>${isSchool(c)?`<span class="grow"></span><span class="small muted">With you: <b>${money(holding(c))}</b></span>${holding(c)>0?`<button class="btn sm" data-handover="${esc(c.id)}">Handed over</button>`:""}`:""}</div>
+    <div class="row" style="gap:6px">${where}<button class="link" data-goesto="${esc(c.id)}">Change</button>${accts().length?`<span class="hint" style="margin-left:6px">Kept in</span>${acctSelect("colacct-"+c.id,c.account||defaultAcct("in"))}`:""}${isSchool(c)?`<span class="grow"></span><span class="small muted">With you: <b>${money(holding(c))}</b></span>${holding(c)>0?`<button class="btn sm" data-handover="${esc(c.id)}">Handed over</button>`:""}`:""}</div>
     <div>${ms.length?[...unpaid,...paid].map(row).join(""):'<span class="muted small">No one added yet. Tap “Add people”.</span>'}</div>
     <div class="row"><button class="btn sm primary" data-addppl="${esc(c.id)}">+ Add people</button>
       ${unpaid.length?`<button class="btn sm" data-copyunpaid="${esc(c.id)}">Copy unpaid list</button>`:""}
@@ -948,6 +984,110 @@ function ring(p,color,o={}){const size=o.size||44,stroke=o.stroke||6,track=o.tra
     ${p>0?`<circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 ${h} ${h})"/>`:""}
     <text x="${h}" y="${h}" dominant-baseline="central" text-anchor="middle" class="ring-t" style="font-size:${Math.max(9,Math.round(size*.22))}px">${esc(o.text??Math.round(p*100)+"%")}</text></svg>`}
 function delBtn(col,id){return `<button class="x" data-del="${esc(col)}:${esc(id)}" aria-label="Delete" title="Delete">✕</button>`}
+
+/* ---------- My money: where your money is (bank, GCash, pocket) ---------- */
+const ACCT_TYPES={bank:["Bank","bank","lav"],ewallet:["E-wallet (GCash, Maya)","phone","sky"],cash:["Cash / pocket","cash","mint"],other:["Other","wallet","peach"]};
+const accts=()=>S.accounts.slice().sort((a,b)=>(a.order??0)-(b.order??0)||(a.createdAt||0)-(b.createdAt||0));
+const acct=id=>S.accounts.find(a=>a.id===id);
+const acctName=id=>acct(id)?.name||"";
+const acctTone=a=>a.tone||ACCT_TYPES[a.type]?.[2]||"peach";
+const acctIcon=(a,s=18)=>icon(ACCT_TYPES[a.type]?.[1]||"wallet",s);
+function defaultAcct(dir){const k=LS.get("md-acct-"+dir);if(k&&acct(k))return k;const as=accts();return (as.find(a=>a.type==="cash")||as[0])?.id||""}
+function rememberAcct(dir,id){if(id&&acct(id))LS.set("md-acct-"+dir,id)}
+function acctTxns(a){const sd=a.startDate||"",out=[];
+  for(const e of S.entries){if(!e.date||e.date<sd)continue;
+    if(e.kind==="expense"&&e.account===a.id)out.push({date:e.date,t:e.title,amt:-(+e.amount||0),k:e.category||"Spent",at:e.createdAt});
+    else if(e.kind==="income"&&e.account===a.id)out.push({date:e.date,t:e.title,amt:+e.amount||0,k:"Income",at:e.createdAt});
+    else if(e.kind==="adjust"&&e.account===a.id)out.push({date:e.date,t:"Balance correction",amt:+e.amount||0,k:"Correction",at:e.createdAt});
+    else if(e.kind==="transfer"){
+      if(e.from===a.id)out.push({date:e.date,t:`Moved to ${acctName(e.to)||"another account"}`,amt:-(+e.amount||0),k:"Moved",at:e.createdAt});
+      if(e.to===a.id)out.push({date:e.date,t:`Moved from ${acctName(e.from)||"another account"}`,amt:+e.amount||0,k:"Moved",at:e.createdAt})}}
+  for(const c of S.collections){
+    for(const recs of Object.values(c.paid||{}))for(const [pid,r] of Object.entries(recs||{}))
+      if(r&&r.date>=sd&&r.acct===a.id)out.push({date:r.date,t:`${c.name} · ${person(pid)?.name||"someone"}`,amt:+r.amount||0,k:isSchool(c)?"For school":"Collected",at:0});
+    for(const h of c.handed||[])if(h.date>=sd&&h.acct===a.id)out.push({date:h.date,t:`${c.name} handed over`,amt:-(+h.amount||0),k:"For school",at:0})}
+  for(const d of S.debts){
+    if(d.acct===a.id&&d.date>=sd)out.push({date:d.date,t:d.dir==="owes_me"?`Lent to ${d.person}`:`Borrowed from ${d.person}`,amt:d.dir==="owes_me"?-(+d.amount||0):+d.amount||0,k:"IOU",at:d.createdAt});
+    for(const p of d.payments||[])if(p.acct===a.id&&p.date>=sd)out.push({date:p.date,t:d.dir==="owes_me"?`${d.person} paid you back`:`Paid ${d.person}`,amt:d.dir==="owes_me"?+p.amount||0:-(+p.amount||0),k:"IOU",at:0})}
+  return out.sort((x,y)=>y.date.localeCompare(x.date)||(y.at||0)-(x.at||0))}
+const acctBalance=a=>(+a.start||0)+sum(acctTxns(a),x=>x.amt);
+function moneyTotals(){const list=accts().map(a=>({a,bal:acctBalance(a)}));const total=sum(list,x=>x.bal);const school=sum(S.collections.filter(isSchool),holding);return {list,total,school,yours:total-school}}
+const signed=v=>(v<0?"−":"")+money(Math.abs(v));
+function acctPicker(id,sel,opt={}){const as=accts();if(!as.length)return"";
+  return `<div class="fdiv"><span>${esc(opt.label||"Account")}</span><div class="acctpick" data-for="${id}">${opt.none?`<button type="button" data-ap="" aria-pressed="${!sel}">${esc(opt.none)}</button>`:""}${as.map(a=>`<button type="button" data-ap="${esc(a.id)}" aria-pressed="${sel===a.id}" style="${pv(acctTone(a))}">${acctIcon(a,15)}${esc(a.name)}</button>`).join("")}</div><input type="hidden" id="${id}" value="${esc(sel||"")}"></div>`}
+function acctSelect(id,sel,none){const as=accts();if(!as.length)return"";
+  return `<select id="${id}" aria-label="Account" style="flex:0 1 160px;width:auto">${none?`<option value="">${esc(none)}</option>`:""}${as.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?"selected":""}>${esc(a.name)}</option>`).join("")}</select>`}
+function moneyCard(){const as=accts();
+  if(!as.length)return `<div class="mcard setup"><div class="grow"><span class="mc-lab">Total money</span><b class="mc-big" style="font-size:1.3rem">Set up your money</b><span class="mc-sub">Tell the app how much you have in your bank, GCash and pocket. After that, every expense and income keeps them up to date.</span></div><button class="btn light" data-setupmoney="1">Set up</button></div>`;
+  const {list,total,school,yours}=moneyTotals();const pos=list.map(x=>Math.max(0,x.bal));
+  return `<div class="mcard"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0"><span class="mc-lab">Total money</span><b class="mc-big">${signed(total)}</b>
+      <span class="mc-sub">${school>0?`Yours ${esc(signed(yours))} · Holding for school ${esc(money(school))}`:`In ${list.length} place${list.length>1?"s":""}`}</span></div>
+      <button class="btn sm light" data-transfer="1">${icon("swap",15)} Move</button></div>
+    ${sum(pos,v=>v)?`<div class="mbar">${list.map((x,i)=>pos[i]?`<i style="flex:${pos[i]} 0 0;background:var(--hc-${acctTone(x.a)})" title="${esc(x.a.name)}"></i>`:"").join("")}</div>`:""}
+    <div class="mlist">${list.map(x=>`<button class="macct" data-acctopen="${esc(x.a.id)}" style="--hc:var(--hc-${acctTone(x.a)})" aria-label="${esc(x.a.name)}: ${esc(signed(x.bal))}"><span class="ma-ico">${acctIcon(x.a,15)}</span><span class="ma-name">${esc(x.a.name)}</span><b class="${x.bal<0?"neg":""}">${x.bal<0?"−":""}${esc(S.cur)} ${Math.round(Math.abs(x.bal)).toLocaleString()}</b></button>`).join("")}</div></div>`}
+function txRow(x){return `<div class="tx"><span class="grow"><span>${esc(x.t)}</span><span class="hint">${esc(dayName(x.date))} · ${esc(x.k)}</span></span><span class="num" style="${x.amt>0?"color:var(--good)":""}">${x.amt>0?"+":"−"}${money(Math.abs(x.amt))}</span></div>`}
+function renderAccounts(){const as=accts();
+  if(!as.length){$("view").innerHTML=moneyCard()+`<div class="empty">Add your bank, GCash and pocket money once. Then pick where each expense was paid from, and the app keeps every balance up to date.</div>`;return}
+  const month=S.month,inM=x=>ymOf(x.date)===month;
+  $("view").innerHTML=moneyCard()+as.map(a=>{const tx=acctTxns(a),bal=acctBalance(a),mtx=tx.filter(inM);
+    const mIn=sum(mtx.filter(x=>x.amt>0),x=>x.amt),mOut=-sum(mtx.filter(x=>x.amt<0),x=>x.amt);
+    return `<article class="card"><div class="row" style="flex-wrap:nowrap"><span class="aico" style="${pv(acctTone(a))}">${acctIcon(a,20)}</span>
+        <div class="grow"><h3>${esc(a.name)}</h3><span class="hint">${esc(mOnly(month))}: in ${esc(money(mIn))} · out ${esc(money(mOut))}</span></div>
+        <b class="num" style="font-size:1.12rem;${bal<0?"color:var(--bad)":""}">${signed(bal)}</b></div>
+      <div class="row" style="gap:6px"><button class="btn sm" data-transfer="${esc(a.id)}">${icon("swap",15)} Move money</button><button class="btn sm" data-adjust="${esc(a.id)}">Fix balance</button><button class="btn sm" data-acctedit="${esc(a.id)}">Edit</button></div>
+      ${tx.length?`<div class="txl">${tx.slice(0,5).map(txRow).join("")}</div>${tx.length>5?`<button class="link" data-acctopen="${esc(a.id)}" style="align-self:flex-start">See all ${tx.length}</button>`:""}`
+        :`<span class="hint">No activity yet. Pick ${esc(a.name)} when you add an expense or income.</span>`}
+      <span class="hint">Started with ${esc(money(a.start))} on ${esc(dayName(a.startDate))}</span></article>`}).join("")+
+    `<button class="btn" data-acctadd="1" style="align-self:flex-start">+ Add another account</button>
+     <p class="hint" style="margin:0">Moving money between your accounts, like an ATM withdrawal or a GCash cash-in, doesn't count as spending. Use <b>Fix balance</b> if a number doesn't match your bank app or wallet.</p>`}
+function openAcct(id){const a=acct(id);if(!a)return;const tx=acctTxns(a);
+  overlay(`<div class="stack" style="${pv(acctTone(a))}">
+    <div class="row" style="flex-wrap:nowrap"><span class="aico">${acctIcon(a,20)}</span><div class="grow"><span class="label">Balance</span><h2>${esc(a.name)} · ${signed(acctBalance(a))}</h2></div><button class="x" data-close>Close</button></div>
+    <div class="row" style="gap:6px"><button class="btn sm" data-transfer="${esc(id)}">Move money</button><button class="btn sm" data-adjust="${esc(id)}">Fix balance</button><button class="btn sm" data-acctedit="${esc(id)}">Edit</button></div>
+    ${tx.length?`<div class="txl">${tx.map(txRow).join("")}</div>`:`<span class="hint">No activity yet.</span>`}
+    <div class="tx"><span class="grow"><span>Starting balance</span><span class="hint">${esc(dayName(a.startDate))}</span></span><span class="num">${money(a.start)}</span></div></div>`)}
+function unusedTone(){const used=new Set(S.accounts.map(acctTone));return [...PASTELS,"pink"].find(t=>!used.has(t))||"peach"}
+function openMoneySetup(){
+  const rowHtml=(i,name,type)=>`<div class="ms-row"><select id="ms-type-${i}" aria-label="Kind of account">${Object.entries(ACCT_TYPES).map(([k,v])=>`<option value="${k}" ${k===type?"selected":""}>${esc(v[0].split(" (")[0])}</option>`).join("")}</select>
+    <input id="ms-name-${i}" value="${esc(name)}" placeholder="Name, e.g. Maya" aria-label="Account name"><div>${amtInput("ms-amt-"+i,{required:false,ph:"0.00",aria:"Amount in "+(name||"this account")})}</div></div>`;
+  overlay(`<form class="stack" id="msForm" style="--k:var(--t-journal)">
+    <div class="rem-head"><div class="rem-ico">${esc(S.cur)}</div><div class="grow"><h2>How much money do you have right now?</h2>
+      <span class="muted small">Check your bank app, GCash and your wallet. You can rename them. Leave one empty if you don't use it.</span></div><button type="button" class="x" data-close>Close</button></div>
+    <div id="ms-rows" class="stack" style="gap:10px">${rowHtml(0,"Bank","bank")}${rowHtml(1,"GCash","ewallet")}${rowHtml(2,"Pocket","cash")}</div>
+    <button type="button" class="link" id="ms-more" style="align-self:flex-start">+ Add another, e.g. Maya or a savings account</button>
+    <div class="err" id="ms-err"></div>
+    <button class="btn dark" style="padding:13px">Save my money</button></form>`);
+  let n=3;$("ms-more").onclick=()=>{$("ms-rows").insertAdjacentHTML("beforeend",rowHtml(n,"","other"));$("ms-name-"+n).focus();n++};
+  $("msForm").onsubmit=async e=>{e.preventDefault();const rows=[];
+    for(let i=0;i<n;i++){const name=$("ms-name-"+i).value.trim(),raw=$("ms-amt-"+i).value.trim();if(!name&&!raw)continue;
+      const amt=raw?calcEval(raw):0;if(!name||isNaN(amt)){$("ms-err").textContent="Each line needs a name and a number, like 1500 or 1000+500.";return}
+      rows.push({name,type:$("ms-type-"+i).value,amt})}
+    if(!rows.length){$("ms-err").textContent="Add at least one place where you keep money.";return}
+    closeSheet();const c=Date.now();
+    for(const [i,r] of rows.entries()){const tone=unusedTone();await save("accounts",uid(),{name:r.name,type:r.type,start:r.amt,startDate:todayStr,order:i,tone,createdAt:c+i})}
+    toast("Your money is set up");go("accounts")}}
+function openAcctEdit(id){const a=id?acct(id):null;
+  overlay(`<form class="stack" id="aeForm" style="--k:var(--t-journal)">
+    <div class="row"><h2 class="grow">${a?"Edit "+esc(a.name):"Add an account"}</h2><button type="button" class="x" data-close>Close</button></div>
+    <div class="grid2"><label class="f">Name<input id="ae-name" required value="${esc(a?.name||"")}" placeholder="e.g. Maya, LandBank"></label>
+      <label class="f">Kind<select id="ae-type">${Object.entries(ACCT_TYPES).map(([k,v])=>`<option value="${k}" ${k===(a?.type||"other")?"selected":""}>${esc(v[0])}</option>`).join("")}</select></label></div>
+    <div class="grid2"><label class="f">${a?"Starting balance":"How much is in it now?"}${amtInput("ae-start",{required:false,value:a?String(a.start||0):""})}</label>
+      <label class="f">${a?"Starting date":"As of"}<input id="ae-date" type="date" value="${esc(a?.startDate||todayStr)}" required></label></div>
+    ${a?`<span class="hint">Only change the starting balance if you made a mistake when you set it up. If today's number is off, use Fix balance instead.</span>`:""}
+    <div class="err" id="ae-err"></div>
+    <div class="row"><button class="btn dark" style="flex:1;padding:12px">Save</button>${a?delBtn("accounts",a.id):""}</div></form>`);
+  $("aeForm").onsubmit=async e=>{e.preventDefault();const raw=$("ae-start").value.trim();const st=raw?calcEval(raw):0;if(isNaN(st)){$("ae-err").textContent="Check the amount.";return}
+    const data={...(a?strip(a):{order:S.accounts.length,tone:unusedTone(),createdAt:Date.now()}),name:$("ae-name").value.trim(),type:$("ae-type").value,start:st,startDate:$("ae-date").value||todayStr};
+    closeSheet();await save("accounts",a?.id||uid(),data);toast(a?"Account saved":"Account added")}}
+function openAdjust(id){const a=acct(id);if(!a)return;const bal=acctBalance(a);
+  overlay(`<form class="stack" id="adjForm" style="${pv(acctTone(a))};--k:var(--pi)">
+    <div class="row" style="flex-wrap:nowrap"><span class="aico">${acctIcon(a,20)}</span><div class="grow"><h2>How much is in ${esc(a.name)} right now?</h2><span class="muted small">The app thinks it's ${esc(signed(bal))}. Type the real amount and it adds a correction for the difference.</span></div><button type="button" class="x" data-close>Close</button></div>
+    ${amtInput("adj-amt",{value:String(Math.round(bal*100)/100),aria:"Real amount"})}
+    <div class="err" id="adj-err"></div><button class="btn dark" style="padding:12px">Save</button></form>`);
+  $("adjForm").onsubmit=async e=>{e.preventDefault();const real=calcEval($("adj-amt").value);if(isNaN(real)){$("adj-err").textContent="Check the amount.";return}
+    const diff=Math.round((real-acctBalance(a))*100)/100;closeSheet();if(!diff){toast(`${a.name} already matches`);return}
+    await save("entries",uid(),{kind:"adjust",title:"Balance correction",account:a.id,amount:diff,date:todayStr,note:"",createdAt:Date.now()});
+    toast(`${a.name} corrected by ${diff>0?"+":"−"}${money(Math.abs(diff))}`)}}
 
 function donut(parts,total,size=150,stroke=24){
   const r=(size-stroke)/2,c=2*Math.PI*r,h=size/2;const live=parts.filter(p=>p.v>0);const gap=live.length>1?2:0;let off=0;
@@ -1154,7 +1294,7 @@ function renderDebts(){
         <span class="num" style="color:${left?(mine?"var(--good)":"var(--bad)"):"inherit"}">${money(left)}</span>${delBtn("debts",d.id)}</div>
       ${left>0?`<div class="muted small">${money(d.amount)} total${paid>0?` · ${money(paid)} paid back`:""}</div>
       <form class="inline" data-form="pay" data-id="${esc(d.id)}">${amtInput("pay-"+d.id,{ph:"Amount paid back",aria:"Payment for "+d.person})}
-        <button class="btn primary">Record</button><button class="btn" type="button" data-settle="${esc(d.id)}">Paid in full</button></form>`:'<span class="chip good" style="align-self:flex-start">Settled</span>'}
+        ${acctSelect("pacct-"+d.id,defaultAcct(d.dir==="owes_me"?"in":"out"),"Not from my accounts")}<button class="btn primary">Record</button><button class="btn" type="button" data-settle="${esc(d.id)}">Paid in full</button></form>`:'<span class="chip good" style="align-self:flex-start">Settled</span>'}
     </article>`};
   $("view").innerHTML=`<div class="tiles">
       <div class="tile" style="--tc:var(--good)"><span class="label">Others owe you</span><b>${money(owedToMe)}</b><span class="hint">${open.filter(d=>d.dir==="owes_me").length} open</span></div>
@@ -1216,6 +1356,13 @@ document.addEventListener("click",async ev=>{
   if(card&&!ev.target.closest("button")){openTask(card.dataset.task);return}
   const t=ev.target.closest("button");if(!t||t.closest("#pk"))return;
   if(t.dataset.calc){openCalc(t.dataset.calc);return}
+  if("ap" in t.dataset){const g=t.closest(".acctpick");if(!g)return;g.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b===t)));const h=$(g.dataset.for);if(h)h.value=t.dataset.ap;return}
+  if(t.dataset.setupmoney){if(t.closest("#sheetHost"))closeSheet();openMoneySetup();return}
+  if(t.dataset.transfer){S.prefillFrom=t.dataset.transfer!=="1"?t.dataset.transfer:"";if(t.closest("#sheetHost"))closeSheet();openSheet("transfer");return}
+  if(t.dataset.adjust){openAdjust(t.dataset.adjust);return}
+  if(t.dataset.acctedit){openAcctEdit(t.dataset.acctedit);return}
+  if(t.dataset.acctadd){openAcctEdit(null);return}
+  if(t.dataset.acctopen){openAcct(t.dataset.acctopen);return}
   if(t.id==="setBtn"||t.id==="setBtn2"||t.id==="sync"){openSettings();return}
   if(t.id==="q-urg"){S.quickUrgent=!S.quickUrgent;t.setAttribute("aria-pressed",String(S.quickUrgent));return}
   if(t.dataset.tab){if(t.closest("#sheetHost"))closeSheet();go(t.dataset.tab);return}
@@ -1240,19 +1387,19 @@ document.addEventListener("click",async ev=>{
   if(t.dataset.rec){const r=S.recurring.find(x=>x.id===t.dataset.rec);if(!r)return;const p=recPaid(r,S.month);
     if(p){await remove("entries",p.id);toast("Marked unpaid")}
     else{const d=ymOf(todayStr)===S.month?todayStr:`${S.month}-${pad(Math.min(28,+r.day||1))}`;
-      await save("entries",uid(),{kind:"expense",title:r.name,amount:+r.amount,category:r.category||"Bills",date:d,note:"",recurringId:r.id,createdAt:Date.now()});toast(`Paid ${r.name}, logged as an expense`)}
+      await save("entries",uid(),{kind:"expense",title:r.name,amount:+r.amount,category:r.category||"Bills",date:d,note:"",recurringId:r.id,account:acct(r.account)?r.account:defaultAcct("out"),createdAt:Date.now()});toast(`Paid ${r.name}, logged as an expense`)}
     return}
   if(t.dataset.cview){S.collectView=t.dataset.cview;render();return}
   if(t.dataset.cpay){const [cid,pid,ym=S.month]=t.dataset.cpay.split("|");const c=S.collections.find(x=>x.id===cid);if(!c)return;
     const pay=async()=>{const cc=S.collections.find(x=>x.id===cid)||c;const paid={...(cc.paid||{})};const mo={...(paid[ym]||{})};const was=!!mo[pid];
-      if(was)delete mo[pid];else mo[pid]={date:todayStr,amount:+cc.amount||0};paid[ym]=mo;
+      if(was)delete mo[pid];else mo[pid]={date:todayStr,amount:+cc.amount||0,acct:acct(cc.account)?cc.account:defaultAcct("in")};paid[ym]=mo;
       await save("collections",cid,{...strip(cc),paid});
       toast(was?"Marked not paid":`${person(pid)?.name||"Payment"} paid ${money(cc.amount)}${isSchool(cc)?" for school":" · added to your money"}`)};
     if(!paidRec(c,ym,pid)&&!c.goesTo)return askGoesTo(c,pay);
     return pay()}
   if(t.dataset.goesto){const c=S.collections.find(x=>x.id===t.dataset.goesto);if(c)askGoesTo(c);return}
   if(t.dataset.handover){const c=S.collections.find(x=>x.id===t.dataset.handover);if(!c)return;const amt=holding(c);if(!amt)return;if(!arm(t))return;
-    await save("collections",c.id,{...strip(c),handed:[...(c.handed||[]),{date:todayStr,amount:amt}]});toast(`Recorded ${money(amt)} handed over for ${c.name}`);return}
+    await save("collections",c.id,{...strip(c),handed:[...(c.handed||[]),{date:todayStr,amount:amt,acct:acct(c.account)?c.account:defaultAcct("in")}]});toast(`Recorded ${money(amt)} handed over for ${c.name}`);return}
   if(t.dataset.rmmember){if(!arm(t))return;const [cid,pid]=t.dataset.rmmember.split("|");const c=S.collections.find(x=>x.id===cid);if(!c)return;
     await save("collections",cid,{...strip(c),members:(c.members||[]).filter(m=>m.pid!==pid)});toast("Removed");return}
   if(t.dataset.addppl){openAddPeople(t.dataset.addppl);return}
@@ -1263,14 +1410,16 @@ document.addEventListener("click",async ev=>{
     copyText("Unpaid list",`${c.name} – ${monthName(S.month)} (${money(c.amount)} each)\nNot yet paid:\n`+un.map(m=>`• ${person(m.pid).name}`).join("\n"));return}
   if(t.id==="copyOwes"){copyText("Reminder list",`Unpaid as of ${dayName(todayStr)}:\n`+owedList().map(x=>`• ${person(x.pid).name} – ${money(x.total)} (${x.items.map(i=>`${i.c.name} ${monthShort(i.ym)}`).join(", ")})`).join("\n"));return}
   if(t.dataset.settle){const d=S.debts.find(x=>x.id===t.dataset.settle);if(!d)return;
-    await save("debts",d.id,{...strip(d),payments:[...(d.payments||[]),{date:todayStr,amount:debtLeft(d)}]});toast("Settled");return}
+    await save("debts",d.id,{...strip(d),payments:[...(d.payments||[]),{date:todayStr,amount:debtLeft(d),acct:$("pacct-"+d.id)?.value||""}]});toast("Settled");return}
   if(t.dataset.receipt){openReceipt(t.dataset.receipt);return}
   if(t.id==="copyReport"){copyText("Work report",workReport());return}
 });
 document.addEventListener("keydown",ev=>{const card=ev.target.closest?.("[data-task]");if(card&&(ev.key==="Enter"||ev.key===" ")&&ev.target===card){ev.preventDefault();openTask(card.dataset.task)}});
 document.addEventListener("input",ev=>{const t=ev.target;if(t.matches?.(".rs-t")){const c=itemCat(t.value);const sel=$("rs-c-"+t.id.split("-").pop());if(c&&sel)sel.value=c}});
 document.addEventListener("change",async ev=>{
-  const i=ev.target;if(!i.dataset.budget)return;
+  const i=ev.target;
+  if(i.id&&i.id.startsWith("colacct-")){const c=S.collections.find(x=>x.id===i.id.slice(8));if(c){await save("collections",c.id,{...strip(c),account:i.value});toast(`${c.name} money is kept in ${acctName(i.value)}`)}return}
+  if(!i.dataset.budget)return;
   const cur=S.settings.find(s=>s.id==="budgets")||{limits:{}};const lim={...(cur.limits||{})};
   const v=calcEval(i.value)||0;if(v>0)lim[i.dataset.budget]=v;else delete lim[i.dataset.budget];
   await save("settings","budgets",{limits:lim});toast(v>0?`${i.dataset.budget} limit set to ${money(v)}`:`${i.dataset.budget} limit removed`);
@@ -1282,7 +1431,7 @@ document.addEventListener("submit",async ev=>{
     const g=S.goals.find(x=>x.id===f.dataset.id);if(!g)return;
     await save("goals",g.id,{...strip(g),deposits:[...(g.deposits||[]),{date:todayStr,amount:dir*amt}]});toast(dir>0?`Saved ${money(amt)}`:`Took out ${money(amt)}`)}
   if(type==="pay"){const amt=Math.abs(calcEval(f.querySelector("input").value)||0);const d=S.debts.find(x=>x.id===f.dataset.id);if(!amt||!d)return;
-    await save("debts",d.id,{...strip(d),payments:[...(d.payments||[]),{date:todayStr,amount:Math.min(amt,debtLeft(d))}]});toast(`Recorded ${money(amt)}`)}
+    await save("debts",d.id,{...strip(d),payments:[...(d.payments||[]),{date:todayStr,amount:Math.min(amt,debtLeft(d)),acct:f.querySelector("select")?.value||""}]});toast(`Recorded ${money(amt)}`)}
   if(type==="quicktask"){const title=$("q-task").value.trim();if(!title)return;const urg=!!S.quickUrgent;S.quickUrgent=false;
     await save("work",uid(),{title,status:"pending",priority:urg?"high":"normal",due:$("q-due").value,note:"",steps:[],createdOn:todayStr,doneOn:"",createdAt:Date.now()});toast(urg?"Urgent task added":"Task added")}
   if(type==="quicklog"){const title=$("q-log").value.trim();if(!title)return;
@@ -1312,10 +1461,10 @@ function showText(title,text){overlay(`<div class="row"><h2 class="grow">${esc(t
 
 
 /* ---------- add sheet ---------- */
-const KINDS=[["expense","Expense"],["income","Income"],["diary","Diary"],["work","Work task"],["travel","Travel"],["sell","Sell / collect"],["recurring","Monthly bill"],["debt","IOU"],["goal","Savings goal"]];
-const KIND_TAB={expense:"journal",income:"journal",diary:"journal",work:"work",travel:"work",sell:"collect",recurring:"bills",debt:"debts",goal:"goals"};
+const KINDS=[["expense","Expense","bag"],["income","Income","trend"],["transfer","Move","swap"],["diary","Diary","book"],["work","Task","work"],["travel","Travel","plane"],["sell","Collect","users"],["recurring","Bill","bill"],["debt","IOU","note"],["goal","Savings","piggy"]];
+const KIND_TAB={transfer:"accounts",expense:"journal",income:"journal",diary:"journal",work:"work",travel:"work",sell:"collect",recurring:"bills",debt:"debts",goal:"goals"};
 let kind="expense",mood="",sellMode="0",sellGoes="mine",editing=null;
-const fabKind=()=>({journal:"expense",work:"work",calendar:"expense",bills:"recurring",collect:"sell",goals:"goal",debts:"debt",reports:"expense"}[S.tab]||"expense");
+const fabKind=()=>({journal:"expense",work:"work",calendar:"expense",accounts:"transfer",bills:"recurring",collect:"sell",goals:"goal",debts:"debt",reports:"expense"}[S.tab]||"expense");
 $("fab").onclick=()=>openSheet(fabKind());
 $("fab2").onclick=()=>openSheet(fabKind());
 function openSheet(k,edit=null){
@@ -1323,11 +1472,11 @@ function openSheet(k,edit=null){
   const defDate=S.addDate||(ymOf(todayStr)===S.month?todayStr:S.month+"-01");S.addDate="";
   $("sheetHost").innerHTML=`<div class="scrim" id="scrim"><form class="sheet" id="addForm" aria-label="Add">
     <div class="row"><h2 class="grow">${edit?(k==="travel"?"Edit travel":"Edit task"):"What do you want to add?"}</h2><button type="button" class="x" id="close">Close</button></div>
-    ${edit?"":`<div class="seg" id="kindSeg">${KINDS.map(([v,l])=>`<button type="button" data-kind="${v}" aria-pressed="${v===kind}">${l}</button>`).join("")}</div>`}
+    ${edit?"":`<div class="seg kseg" id="kindSeg">${KINDS.map(([v,l,ic])=>`<button type="button" data-kind="${v}" aria-pressed="${v===kind}">${icon(ic,18)}${l}</button>`).join("")}</div>`}
     <div id="fields"></div><div class="err" id="err"></div>
     <button class="btn dark" type="submit" id="saveBtn" style="padding:13px">Save</button></form></div>`;
   $("addForm").style.setProperty("--k",`var(${TABC[KIND_TAB[kind]]})`);
-  drawFields(edit?.date||defDate);
+  drawFields(edit?.date||defDate);S.prefillFrom="";
   $("close").onclick=closeSheet;
   $("scrim").onclick=e=>{if(e.target.id==="scrim")closeSheet()};
   if($("kindSeg"))$("kindSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;kind=b.dataset.kind;
@@ -1343,11 +1492,16 @@ function drawFields(defDate){
   const T={
     expense:()=>`<label class="f">What did you pay for?<input id="f-title" required placeholder="Type, or tap a suggestion" autocomplete="off"></label>
       <div><span class="hint" id="isugg-lab">Your usual and common items</span><div class="isugg" id="isugg" style="margin-top:6px"></div></div>
-      <div class="grid2">${amount()}${catSel()}</div><div class="grid2">${date()}<label class="f">Note (optional)<input id="f-note" placeholder="e.g. 2 kilos, for the house"></label></div>
+      <div class="grid2">${amount()}${catSel()}</div>${acctPicker("f-acct",defaultAcct("out"),{label:"Paid from"})}<div class="grid2">${date()}<label class="f">Note (optional)<input id="f-note" placeholder="e.g. 2 kilos, for the house"></label></div>
       <label class="f">Receipt photo (optional)<input id="f-receipt" type="file" accept="image/*"></label>`,
     income:()=>`<label class="f">Where is it from?<input id="f-title" required placeholder="e.g. Salary (15th)" autocomplete="off"></label>
       <div class="isugg" id="isugg">${INCOME_ITEMS.map(n=>`<button type="button" class="ichip" data-item="${esc(n)}">${esc(n)}</button>`).join("")}</div>
-      <div class="grid2">${amount()}${date()}</div><label class="f">Note (optional)<input id="f-note"></label>`,
+      <div class="grid2">${amount()}${date()}</div>${acctPicker("f-acct",defaultAcct("in"),{label:"Received into"})}<label class="f">Note (optional)<input id="f-note"></label>`,
+    transfer:()=>accts().length<2?`<div class="empty">Add at least two places where you keep money first, like Bank and Pocket.<br><button type="button" class="btn sm" data-setupmoney="1" style="margin-top:8px">${accts().length?"Add an account":"Set up my money"}</button></div>`:
+      `${acctPicker("f-from",S.prefillFrom||accts()[0].id,{label:"From"})}${acctPicker("f-to",accts().find(a=>a.id!==(S.prefillFrom||accts()[0].id))?.id,{label:"To"})}
+      <div class="grid2">${amount()}<label class="f">Fee (optional)${amtInput("f-fee",{required:false,ph:"e.g. 15"})}</label></div>
+      <div class="grid2">${date()}<label class="f">Note (optional)<input id="f-note" placeholder="e.g. ATM withdrawal, GCash cash-in"></label></div>
+      <span class="hint">Moving money between your accounts doesn't count as spending. A fee is saved as an expense.</span>`,
     diary:()=>`<div class="grid2"><label class="f">Title<input id="f-title" placeholder="A long day"></label>${date()}</div>
       <div><span class="label">Mood</span><div class="moods" id="moods" style="margin-top:6px">${MOODS.map(m=>`<button type="button" aria-pressed="false">${m}</button>`).join("")}</div></div>
       <label class="f">Dear diary…<textarea id="f-note" required></textarea></label>`,
@@ -1371,12 +1525,12 @@ function drawFields(defDate){
         <span class="hint" id="goesHint">It counts as your income, like internet you share.</span></div>
       <div class="step"><span class="label">5 · Who will pay you?</span>${pickerHtml()}<span class="hint">You can add more people later.</span></div>`,
     recurring:()=>`<div class="grid2"><label class="f">Bill name<input id="f-title" required placeholder="Electricity" list="itemList" autocomplete="off"></label>${amount("Usual amount")}</div>
-      <div class="grid2"><label class="f">Due every (day of month)<input id="f-day" type="number" min="1" max="31" value="15" required></label>${catSel("Bills")}</div>
+      <div class="grid2"><label class="f">Due every (day of month)<input id="f-day" type="number" min="1" max="31" value="15" required></label>${catSel("Bills")}</div>${acctPicker("f-acct",defaultAcct("out"),{label:"Usually paid from"})}
       <span class="muted small">It shows up every month under My bills. Tick it when paid and it's logged as an expense.</span>`,
     debt:()=>`<div class="grid2"><label class="f">Person<input id="f-title" required placeholder="Ana" list="pplList" autocomplete="off"></label>
       <label class="f">Direction<select id="f-dir"><option value="owes_me">They owe me</option><option value="i_owe">I owe them</option></select></label></div>
       <datalist id="pplList">${S.people.map(p=>`<option value="${esc(p.name)}">`).join("")}</datalist>
-      <div class="grid2">${amount()}${date()}</div><label class="f">What for? (optional)<input id="f-note" placeholder="Lent for tuition"></label>`,
+      <div class="grid2">${amount()}${date()}</div>${acctPicker("f-acct","",{label:"Did the money come out of or go into one of your accounts?",none:"No, e.g. paylater"})}<label class="f">What for? (optional)<input id="f-note" placeholder="Lent for tuition"></label>`,
     goal:()=>`<label class="f">Saving for<input id="f-title" required placeholder="Emergency fund"></label>
       <div class="grid2">${amount("Target amount")}<label class="f">Target date (optional)<input id="f-by" type="date"></label></div>
       <label class="f">Already saved (optional)${amtInput("f-start",{required:false})}</label>`};
@@ -1403,13 +1557,16 @@ function drawFields(defDate){
 async function submitAdd(ev){
   ev.preventDefault();const v=id=>($(id)?.value||"").trim();const A=id=>calcEval($(id)?.value);let ok=false;const c=Date.now();
   if($("f-amount")&&!(A("f-amount")>0)){$("err").textContent="Enter an amount, like 250 or 120+80.";return}
+  if(kind==="transfer"){if(!$("f-from")){closeSheet();return}if(!v("f-from")||!v("f-to")||v("f-from")===v("f-to")){$("err").textContent="Pick two different accounts.";return}if(v("f-fee")&&!(A("f-fee")>=0)){$("err").textContent="Check the fee.";return}}
   if(kind==="goal"&&v("f-start")&&!(A("f-start")>=0)){$("err").textContent="Check the amount you already saved.";return}
   $("saveBtn").disabled=true;
   try{
   if(kind==="expense"){let receipt="";const file=$("f-receipt")?.files?.[0];
     if(file){$("saveBtn").textContent="Saving photo…";try{receipt=await saveReceipt(file)}catch(e){$("err").textContent="That photo couldn't be read. Try another photo or save without it.";return}}
-    ok=await save("entries",uid(),{kind:"expense",title:v("f-title"),amount:A("f-amount"),category:v("f-cat"),date:v("f-date"),note:v("f-note"),receipt,createdAt:c});S.month=ymOf(v("f-date"))}
-  if(kind==="income"){ok=await save("entries",uid(),{kind:"income",title:v("f-title"),amount:A("f-amount"),date:v("f-date"),note:v("f-note"),createdAt:c});S.month=ymOf(v("f-date"))}
+    ok=await save("entries",uid(),{kind:"expense",title:v("f-title"),amount:A("f-amount"),category:v("f-cat"),date:v("f-date"),note:v("f-note"),receipt,account:v("f-acct"),createdAt:c});rememberAcct("out",v("f-acct"));S.month=ymOf(v("f-date"))}
+  if(kind==="income"){ok=await save("entries",uid(),{kind:"income",title:v("f-title"),amount:A("f-amount"),date:v("f-date"),note:v("f-note"),account:v("f-acct"),createdAt:c});rememberAcct("in",v("f-acct"));S.month=ymOf(v("f-date"))}
+  if(kind==="transfer"){const fee=A("f-fee")||0;ok=await save("entries",uid(),{kind:"transfer",title:"Moved money",from:v("f-from"),to:v("f-to"),amount:A("f-amount"),date:v("f-date"),note:v("f-note"),createdAt:c});
+    if(ok&&fee>0)await save("entries",uid(),{kind:"expense",title:"Transfer fee",amount:fee,category:"Bills",account:v("f-from"),date:v("f-date"),note:`${acctName(v("f-from"))} → ${acctName(v("f-to"))}`,createdAt:c+1});S.prefillFrom="";S.month=ymOf(v("f-date"))}
   if(kind==="diary"){ok=await save("entries",uid(),{kind:"diary",title:v("f-title"),note:v("f-note"),mood,date:v("f-date"),createdAt:c});S.month=ymOf(v("f-date"))}
   if(kind==="work"){const st=v("f-status");const old=editing;const prev=old?.steps||[];
     const steps=$("f-steps").value.split("\n").map(s=>s.trim()).filter(Boolean).map(text=>({text,done:prev.some(p=>p.text===text&&p.done)}));
@@ -1424,11 +1581,11 @@ async function submitAdd(ev){
     const months=sellMode==="0"?0:sellMode==="1"?1:Math.max(2,Math.min(60,+v("f-months")||3));
     ok=await save("collections",uid(),{name:v("f-title"),amount:A("f-amount"),start,months,goesTo:sellGoes,members:ids.map(pid=>({pid,from:start})),paid:{},createdAt:c});
     S.month=start;S.collectView="month"}
-  if(kind==="recurring"){ok=await save("recurring",uid(),{name:v("f-title"),amount:A("f-amount"),day:Math.min(31,Math.max(1,+v("f-day")||1)),category:v("f-cat"),createdAt:c})}
-  if(kind==="debt"){ok=await save("debts",uid(),{person:v("f-title"),dir:v("f-dir"),amount:A("f-amount"),date:v("f-date"),note:v("f-note"),payments:[],createdAt:c})}
+  if(kind==="recurring"){ok=await save("recurring",uid(),{name:v("f-title"),amount:A("f-amount"),day:Math.min(31,Math.max(1,+v("f-day")||1)),category:v("f-cat"),account:v("f-acct"),createdAt:c})}
+  if(kind==="debt"){ok=await save("debts",uid(),{person:v("f-title"),dir:v("f-dir"),amount:A("f-amount"),date:v("f-date"),note:v("f-note"),acct:v("f-acct"),payments:[],createdAt:c})}
   if(kind==="goal"){const st=A("f-start")||0;ok=await save("goals",uid(),{name:v("f-title"),target:A("f-amount"),by:v("f-by"),deposits:st?[{date:todayStr,amount:st}]:[],createdAt:c})}
   }finally{if($("saveBtn")){$("saveBtn").disabled=false;$("saveBtn").textContent="Save"}}
-  if(ok){const k=kind,wasEdit=!!editing;closeSheet();if(S.tab!=="calendar"||!["expense","diary","travel","income"].includes(k))S.tab=KIND_TAB[k];render();toast(wasEdit?"Changes saved":"Saved")}
+  if(ok){const k=kind,wasEdit=!!editing;closeSheet();if((S.tab!=="calendar"||!["expense","diary","travel","income"].includes(k))&&!(S.tab==="accounts"&&["expense","income"].includes(k)))S.tab=KIND_TAB[k];render();toast(wasEdit?"Changes saved":k==="transfer"?"Money moved":"Saved")}
 }
 
 /* ---------- calculator for every amount field ---------- */
